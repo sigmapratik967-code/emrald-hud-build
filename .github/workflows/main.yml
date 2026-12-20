@@ -9,6 +9,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
       - name: Extract source
         run: |
           ZIP=$(find . -maxdepth 2 -name "*.zip" | head -1)
@@ -16,9 +17,9 @@ jobs:
           unzip -q "$ZIP" -d src
           PROJ=$(dirname "$(find src -name settings.gradle | head -1)")
           echo "PROJ=$PROJ" >> $GITHUB_ENV
-      - name: Install Android SDK
+      - name: Install SDK 36
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Build release APK
         run: |
